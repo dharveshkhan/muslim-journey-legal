@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Privacy Practices — Muslim Journey</title>
+  <meta name="description" content="App Store Connect App Privacy questionnaire answers for Muslim Journey.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1>App Privacy Practices</h1>
+    <p>Guide for filling in App Store Connect → App Privacy</p>
+  </header>
+  <nav>
+    <a href="index.html">Support</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="content-rights.html">Content Rights</a>
+    <a href="app-privacy.html">App Privacy (App Store)</a>
+  </nav>
+  <main>
+    <div class="card">
+      <h2>Quick answers</h2>
+      <table>
+        <tr><th>Question</th><th>Answer</th></tr>
+        <tr><td>Do you or your third-party partners collect data from this app?</td><td><strong>Yes</strong> (only when user signs in or uses location-enabled features)</td></tr>
+        <tr><td>Do you or your third-party partners use data for tracking?</td><td><strong>No</strong></td></tr>
+        <tr><td>Privacy Policy URL</td><td><a href="privacy.html">privacy.html</a> on this site</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Data types to declare</h2>
+      <p>Select the following in App Store Connect. Mark “Linked to User” where noted. Purpose: <strong>App Functionality</strong> unless stated otherwise. Tracking: <strong>No</strong> for all.</p>
+
+      <h3>Contact Info</h3>
+      <table>
+        <tr><th>Data type</th><th>Collected?</th><th>Linked to identity?</th><th>When</th></tr>
+        <tr><td>Email Address</td><td>Yes</td><td>Yes</td><td>Only if user signs in with Apple or Google</td></tr>
+        <tr><td>Name</td><td>Yes</td><td>Yes</td><td>Only if user signs in and provider shares name</td></tr>
+      </table>
+
+      <h3>Location</h3>
+      <table>
+        <tr><th>Data type</th><th>Collected?</th><th>Linked to identity?</th><th>When</th></tr>
+        <tr><td>Coarse Location</td><td>Yes</td><td>No</td><td>When user grants permission for prayer times / Qibla</td></tr>
+        <tr><td>Precise Location</td><td>Yes</td><td>No</td><td>When user chooses GPS for prayer times / Qibla</td></tr>
+      </table>
+      <p class="muted">Location is sent to Aladhan API for calculation only; not stored on developer servers as a history.</p>
+
+      <h3>User Content</h3>
+      <table>
+        <tr><th>Data type</th><th>Collected?</th><th>Linked to identity?</th><th>When</th></tr>
+        <tr><td>Other User Content</td><td>Yes</td><td>Yes (if signed in)</td><td>Bookmarks, bookmark names, Journey journal entries</td></tr>
+      </table>
+
+      <h3>Identifiers</h3>
+      <table>
+        <tr><th>Data type</th><th>Collected?</th><th>Linked to identity?</th><th>When</th></tr>
+        <tr><td>User ID</td><td>Yes</td><td>Yes</td><td>Firebase auth ID when user signs in for cloud sync</td></tr>
+      </table>
+
+      <h3>Do NOT declare (not collected by this app)</h3>
+      <ul>
+        <li>Advertising Data</li>
+        <li>Purchases History (Apple handles IAP; we don’t receive card data)</li>
+        <li>Browsing History</li>
+        <li>Search History</li>
+        <li>Sensitive Info</li>
+        <li>Contacts, Photos, Health, Financial Info</li>
+        <li>Diagnostics / Crash Data (unless you add Firebase Crashlytics later)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Privacy Nutrition Label summary</h2>
+      <p>Users will see something like:</p>
+      <ul>
+        <li><strong>Data Linked to You:</strong> Email, Name, User Content, User ID (only when signed in)</li>
+        <li><strong>Data Not Linked to You:</strong> Location (when used for prayer times)</li>
+        <li><strong>Data Used to Track You:</strong> None</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Matches in-app Privacy Manifest</h2>
+      <p>The app bundle includes <code>PrivacyInfo.xcprivacy</code> declaring:</p>
+      <ul>
+        <li>Email Address — linked, app functionality, not used for tracking</li>
+        <li>Name — linked, app functionality, not used for tracking</li>
+        <li>UserDefaults API (CA92.1) — app settings</li>
+        <li>File timestamp API (C617.1) — internal file management</li>
+        <li>NSPrivacyTracking = false</li>
+      </ul>
+      <p class="muted">Location is declared in App Store Connect (above) because the app requests location permission, even though it is not listed in the on-device privacy manifest collected-data array.</p>
+    </div>
+
+    <div class="card">
+      <h2>App Store Connect URLs</h2>
+      <p>Use these URLs when submitting (after GitHub Pages is enabled):</p>
+      <ul>
+        <li><strong>Support URL:</strong> <code>https://dharveshkhan.github.io/muslim-journey-legal/</code></li>
+        <li><strong>Privacy Policy URL:</strong> <code>https://dharveshkhan.github.io/muslim-journey-legal/privacy.html</code></li>
+        <li><strong>Marketing URL:</strong> (optional) same as Support URL</li>
+      </ul>
+    </div>
+  </main>
+  <footer>
+    © 2026 Muslim Journey · <a href="privacy.html">Privacy Policy</a>
+  </footer>
+</body>
+</html>
